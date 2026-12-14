@@ -1,7 +1,7 @@
 # AirAsia Rewards Redemption System – 4: Secure Access and Rewards Redemption
 
 **Student:** Samuel Nsimba
-**Course homeworks:** HW4 & 4 – Secure Access and Rewards Redemption (continues HW3)
+**Course homeworks:** HW4 – Secure Access and Rewards Redemption (continues HW3)
 
 HW4 completes the AirAsia Rewards Redemption System. The HW3 Gift Card CRUD pages still work, and the application now has:
 

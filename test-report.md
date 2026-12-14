@@ -1,4 +1,4 @@
-# HW3 & 4 Test Report – AirAsia Rewards Redemption System (HW3 + HW4)
+# HW4 Test Report – AirAsia Rewards Redemption System (HW3 + HW4)
 
 **Tester:** Samuel Nsimba
 **Environment:** PHP 8.3 built-in server (`php -S 0.0.0.0:8000`), SQLite database `database/rewards.db`
