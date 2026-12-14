@@ -1,0 +1,66 @@
+AI Use - AirAsia Rewards Redemption System, HW3
+Samuel Nsimba
+
+1. AI tool used
+Claude (Anthropic).
+
+2. Prompts used
+##HW3: Claude (Anthropic)##
+Prompt:
+I have attached two files: HW3 assignment PDF and a zip of my HW2 project, then asked:
+"Complete the entire HW3 project using my existing HW2 folders and files, and create any additional folders and files required to meet all HW3 requirements."
+
+##HW4: Claude (Anthropic)##
+Prompt:
+I have attached two files: HW3 PHPSQL Integration_air_asia.zip – my completed hw3 project (gift card crud in php + sqlite) and HW4 airasia secure access and rewards redemption.pdf as the HW4 assignment:
+"Using the attached completed HW3 project (PHP + SQLite) and the HW4 assignment instructions, extend the existing Gift Card CRUD application to meet all HW4 requirements.
+
+Implement secure authentication, session management, logout, server-side Admin and Customer authorization, customer creation, customer profiles, and gift card redemption. 
+Create or update all required folders, files, database tables, and seed data while preserving existing HW3 CRUD functionality.
+
+Test all HW4 test cases, update README.md, test-report.md, and ai-use.txt, and deliver the complete, functional HW4 project as a ZIP file."
+
+3. How AI supported my work
+* AI  reused inspected existing files, implemented session and role checks, customer creation and transactional redemption, and prepared test cases. 
+  It retained ACCOUNT fields rather than replacing the HW3 schema and added a router to block direct database downloads. 
+  PHP syntax checks and existing validation tests were run; browser verification remains the student's responsibility because PDO SQLite is missing locally. 
+  Review and record actual Codespaces tests before submission.
+* AI  reused my HW2 stylesheet, gift card image, page layout and the four card fields (Card Name, Card Type, Card Value, Points Required) 
+  and turned them into a PHP + SQLite application. It wrote:
+  - database/schema.sql and seed.sql (ACCOUNT and GIFTCARD tables, 5 accounts,
+    20 gift cards), plus build-db.php to build rewards.db
+  - includes/db.php (one PDO connection), the shared header, nav and footer
+    templates, and the shared Gift Card form
+  - includes/validation.php (server-side validation and the h() output helper)
+  - the five CRUD pages, with prepared statements for every query that uses a
+    form or URL value
+  - tests/validation-tests.php, the README traceability table and the test report
+It also ran the application and tested every page with valid input, altered
+input and bad card_id values.
+
+4. AI suggestion I tested, revised or rejected
+- Revised: the first version of the update form showed a stored card value of
+  12.5 as "12.5". I changed the form to always show two decimals ("12.50").
+- Revised: a negative card value at first gave the message "must be a number
+  with up to 2 decimal places", which did not explain the real problem. The
+  pattern now allows a minus sign, so the user sees "Card value must be greater
+  than 0."
+- Rejected: the HW2 login.php page and the "Logout" link were not carried into
+  HW3, because login and sessions are HW4 work and the page would be unused.
+- Checked: [EDIT BEFORE SUBMITTING - compare the table and column names with
+  the AirAsia Requirements Document and describe here anything you changed.]
+
+5. How I verified the final code and database behavior
+- Rebuilt rewards.db from schema.sql and seed.sql and confirmed 5 ACCOUNT and
+  20 GIFTCARD records.
+- Ran tests/validation-tests.php (19 of 19 PASS) and confirmed the gift card
+  count did not change.
+- Followed the full workflow in the browser: list -> details -> update ->
+  details, list -> add -> list, details -> delete -> list. Checked the
+  database after each step.
+- Bypassed the HTML form limits with DevTools and curl to confirm that the
+  server rejects blank names, altered card types, zero or negative values,
+  non-whole points and altered card_id values.
+- Confirmed that HTML typed into a card name is displayed as text and not run.
+
+

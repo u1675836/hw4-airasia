@@ -1,0 +1,340 @@
+/* AirAsia Rewards Redemption System - shared stylesheet
+   Linked once from includes/header.php, so every page uses it */
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2937;
+    background-color: #f5f6f8;
+    line-height: 1.5;
+}
+
+a {
+    color: #c8102e;
+}
+
+a:hover {
+    color: #8f0b20;
+}
+
+/* ---------- Top bar (header on every page) ---------- */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 32px;
+    background-color: #e31e24;
+    color: #ffffff;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.main-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+/* ---------- Main content area ---------- */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+}
+
+h1 {
+    margin: 8px 0 20px;
+    font-size: 28px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.muted {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* ---------- Messages ---------- */
+.alert {
+    padding: 12px 16px;
+    margin: 0 0 20px;
+    border-radius: 8px;
+    border: 1px solid;
+}
+
+.alert p,
+.alert ul {
+    margin: 0;
+}
+
+.alert ul {
+    padding-left: 20px;
+    margin-top: 6px;
+}
+
+.alert-success {
+    color: #14532d;
+    background-color: #ecfdf3;
+    border-color: #86efac;
+}
+
+.alert-error {
+    color: #7f1d1d;
+    background-color: #fef2f2;
+    border-color: #fca5a5;
+}
+
+.field-error {
+    margin: 6px 0 0;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.form-field [aria-invalid="true"] {
+    border-color: #b91c1c;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 2px solid #e31e24;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    color: #ffffff;
+    background-color: #e31e24;
+}
+
+.btn-primary:hover {
+    color: #ffffff;
+    background-color: #b8161b;
+    border-color: #b8161b;
+}
+
+.btn-secondary {
+    color: #e31e24;
+    background-color: #ffffff;
+}
+
+.btn-danger {
+    color: #ffffff;
+    background-color: #7f1d1d;
+    border-color: #7f1d1d;
+}
+
+.btn-danger:hover {
+    color: #ffffff;
+    background-color: #5c1414;
+    border-color: #5c1414;
+}
+
+.btn-secondary:hover {
+    color: #b8161b;
+    background-color: #fff1f1;
+}
+
+/* ---------- Gift card list (card-list.php) ---------- */
+.card-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.gift-card {
+    background-color: #ffffff;
+    border: 1px solid #d9dde3;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.gift-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.gift-card h2 {
+    margin: 12px 0 4px;
+    font-size: 17px;
+}
+
+.points {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* ---------- Card details (card-details.php) ---------- */
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+    background-color: #ffffff;
+    border: 1px solid #d9dde3;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.details img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.details h1 {
+    margin-top: 0;
+}
+
+.details-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.details-table th,
+.details-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border: 1px solid #d9dde3;
+}
+
+.details-table th {
+    width: 40%;
+    background-color: #f1f3f5;
+}
+
+/* ---------- Forms (card-add, card-update, card-delete) ---------- */
+.form-card {
+    max-width: 520px;
+    background-color: #ffffff;
+    border: 1px solid #d9dde3;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.form-field {
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    border: 1px solid #b8c0cc;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    outline: 2px solid #e31e24;
+    outline-offset: 1px;
+}
+
+.checkbox-field {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 16px;
+}
+
+.form-field.checkbox-field input {
+    width: auto;
+    margin-top: 4px;
+}
+
+.form-field.checkbox-field label {
+    font-weight: 400;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 24px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* ---------- Responsive layout ---------- */
+@media (max-width: 900px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 16px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card-grid,
+    .details {
+        grid-template-columns: 1fr;
+    }
+}
